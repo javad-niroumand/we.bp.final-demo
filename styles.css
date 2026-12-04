@@ -1,0 +1,3163 @@
+/* ==========================================================================
+   DHL Germany Privatkunden Clone + Bespoke Voicebot Jana WebRTC Widget
+   ========================================================================== */
+
+:root {
+  --dhl-yellow: #ffcc00;
+  --dhl-yellow-light: #ffe77a;
+  --dhl-red: #d40511;
+  --dhl-red-hover: #b3040e;
+  --bg-canvas: #1a1a1a;
+  --bg-surface: #262626;
+  --bg-surface-hover: #2f2f2f;
+  --bg-alt: #202020;
+  --border-subtle: #3a3a3a;
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d4;
+  --text-muted: #a3a3a3;
+  --text-dark: #111111;
+  --green-ok: #59b347;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-widget: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --container-max: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dhl-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   HEADER (Authentic DHL Yellow Gradient)
+   ========================================================================== */
+.dhl-header {
+  background: linear-gradient(90deg, #ffcc00 0%, #ffcc00 55%, #ffe678 100%);
+  color: var(--text-dark);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.utility-bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  padding-top: 8px;
+  font-size: 13px;
+}
+
+.utility-link {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 180ms ease;
+}
+
+.utility-link.is-active,
+.utility-link:hover {
+  border-bottom-color: var(--dhl-red);
+}
+
+.main-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 0 14px;
+}
+
+.dhl-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-left: auto;
+}
+
+.nav-link {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: color 180ms ease;
+}
+
+.nav-link:hover {
+  color: var(--dhl-red);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-btn,
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--text-dark);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  transition: background-color 180ms ease;
+}
+
+.icon-btn:hover,
+.login-btn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   HERO BANNER + OVERLAPPING 3-MODULE STRIP
+   ========================================================================== */
+.hero-section {
+  padding-bottom: 32px;
+}
+
+.hero-frame {
+  position: relative;
+}
+
+.hero-banner {
+  position: relative;
+  height: 430px;
+  overflow: hidden;
+  background: #141414;
+  display: flex;
+  align-items: center;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 600ms ease;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 16, 16, 0.92) 0%, rgba(16, 16, 16, 0.68) 45%, rgba(16, 16, 16, 0.14) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 48px 36px;
+  max-width: 560px;
+}
+
+.hero-eyebrow {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #f0f0f0;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0 0 22px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.btn-dhl-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--dhl-red);
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 13px 24px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 150ms ease;
+}
+
+.btn-dhl-red:hover {
+  background: var(--dhl-red-hover);
+  transform: translateY(-1px);
+}
+
+.btn-dhl-red:active {
+  transform: translateY(0);
+}
+
+.btn-dhl-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid var(--dhl-red);
+  border-radius: var(--radius-sm);
+  padding: 12px 22px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 150ms ease;
+}
+
+.btn-dhl-outline:hover {
+  background: rgba(212, 5, 17, 0.14);
+}
+
+/* Overlapping 3-Module Quick Strip */
+.quick-strip {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 220px minmax(320px, 460px) 220px;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: -64px;
+}
+
+.quick-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.quick-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.quick-card-side:hover {
+  background: var(--bg-surface-hover);
+  border-color: #555555;
+  transform: translateY(-2px);
+}
+
+.quick-icon {
+  color: #ffffff;
+}
+
+.quick-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.quick-card-center {
+  padding: 20px 22px 18px;
+  transform: translateY(-10px);
+}
+
+.tracking-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.tracking-form {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #595959;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #1e1e1e;
+}
+
+.tracking-form:focus-within {
+  border-color: var(--dhl-yellow);
+  box-shadow: 0 0 0 2px rgba(255, 204, 0, 0.25);
+}
+
+.tracking-input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  padding: 13px 14px;
+  outline: none;
+}
+
+.tracking-input::placeholder {
+  color: var(--text-muted);
+}
+
+.tracking-submit {
+  background: var(--dhl-red);
+  border: 0;
+  width: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.tracking-submit:hover {
+  background: var(--dhl-red-hover);
+}
+
+.sample-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sample-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sample-pill {
+  background: #333333;
+  color: #e5e5e5;
+  border: 1px solid #4a4a4a;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.sample-pill:hover {
+  background: #444444;
+  border-color: var(--dhl-yellow);
+  color: #ffffff;
+}
+
+/* Inline Tracking Result Card */
+.tracking-result {
+  max-width: 932px;
+  margin: 18px auto 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--dhl-yellow);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tracking-result[hidden] {
+  display: none;
+}
+
+.tr-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.tr-badge.is-nafo {
+  background: rgba(212, 5, 17, 0.2);
+  color: #ff8087;
+  border: 1px solid rgba(212, 5, 17, 0.5);
+}
+
+.tr-badge.is-ok {
+  background: rgba(89, 179, 71, 0.18);
+  color: #8ee07d;
+  border: 1px solid rgba(89, 179, 71, 0.45);
+}
+
+.tr-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tr-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SECTIONS & 4-COLUMN SERVICE TILES (DHL Yellow Ripple Visuals)
+   ========================================================================== */
+.section-block {
+  padding: 56px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-h1,
+.section-h2 {
+  text-align: center;
+  margin: 0 0 36px;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  border-color: #555555;
+}
+
+.service-card-visual {
+  height: 136px;
+  background:
+    radial-gradient(circle at center, #fff5c0 0%, #fff5c0 28%, #ffe366 28.5%, #ffe366 44%, #ffd426 44.5%, #ffd426 62%, #ffcc00 62.5%, #ffcc00 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-icon-badge {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.service-card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.service-card-body h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.service-card-body p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.text-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--dhl-yellow);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.text-cta:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   PRICING STRIP
+   ========================================================================== */
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.price-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.price-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dhl-yellow);
+}
+
+.price-card.is-topseller {
+  border-color: var(--dhl-yellow);
+}
+
+.price-top {
+  background: var(--dhl-yellow);
+  color: var(--text-dark);
+  padding: 18px 16px;
+  position: relative;
+  min-height: 82px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.topseller-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--dhl-red);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+}
+
+.price-prefix {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.price-amount {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.price-note {
+  font-size: 11px;
+  font-weight: 700;
+  width: 100%;
+}
+
+.price-body {
+  padding: 18px 16px;
+}
+
+.price-body h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.price-dims {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.price-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.feat-yes::before {
+  content: "✓ ";
+  color: var(--green-ok);
+  font-weight: 800;
+}
+
+.feat-no {
+  color: var(--text-muted);
+}
+
+.feat-no::before {
+  content: "✕ ";
+  color: var(--dhl-red);
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   POSTAGE CALCULATOR
+   ========================================================================== */
+.calc-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.calc-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.calc-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.calc-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.field-group select {
+  background: #1c1c1c;
+  color: #ffffff;
+  border: 1px solid #4d4d4d;
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 15px;
+}
+
+.calc-result {
+  background: #1e1e1e;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.calc-result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.calc-product {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.calc-price {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--dhl-yellow);
+}
+
+.calc-meta {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.calc-badges {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.calc-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   PROMO SPLIT, B2B, DIRECTORY & FOOTER
+   ========================================================================== */
+.promo-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.promo-photo-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  aspect-ratio: 16 / 10;
+  background: #181818;
+}
+
+.promo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 350ms ease;
+}
+
+.promo-photo-wrap:hover .promo-photo {
+  transform: scale(1.025);
+}
+
+.promo-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--dhl-yellow);
+}
+
+.promo-h2 {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.promo-text {
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.promo-cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.b2b-grid,
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.b2b-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--dhl-yellow);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.b2b-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.b2b-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.dir-heading {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--dhl-yellow);
+}
+
+.dir-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dir-list a,
+.dir-btn {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font: inherit;
+  font-size: 14px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dir-list a:hover,
+.dir-btn:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.dhl-footer {
+  background: #141414;
+  border-top: 1px solid var(--border-subtle);
+  padding: 48px 0 32px;
+  font-size: 14px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.footer-grid h4 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-grid a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-grid a:hover {
+  color: var(--dhl-yellow);
+}
+
+.footer-note {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.btn-dhl-yellow-sm {
+  background: var(--dhl-yellow);
+  color: var(--text-dark);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  border-top: 1px solid #2b2b2b;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-legal a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+/* ==========================================================================
+   BESPOKE DHL VOICE STUDIO — NATIVE COGNIGY WEBRTC WIDGET (JANA)
+   ========================================================================== */
+.jana-widget-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* --- Floating Voice Capsule Launcher --- */
+.jana-launcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(18, 18, 22, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  border-radius: 999px;
+  padding: 8px 18px 8px 8px;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 28px rgba(255, 204, 0, 0.14);
+  cursor: pointer;
+  font: inherit;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease,
+              box-shadow 220ms ease;
+}
+
+.jana-launcher:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 204, 0, 0.9);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(255, 204, 0, 0.24);
+}
+
+.jana-launcher[hidden] {
+  display: none;
+}
+
+.jana-launcher-glow {
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 204, 0, 0.45);
+  animation: janaPulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes janaPulse {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.06, 1.24); opacity: 0; }
+}
+
+.jana-launcher-avatars {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.jana-launcher-avatar-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  padding: 2px;
+  background: linear-gradient(135deg, #ffcc00 0%, #d40511 100%);
+  box-shadow: 0 6px 18px rgba(212, 5, 17, 0.35);
+}
+
+.jana-launcher-avatar-wrap.is-primary {
+  z-index: 2;
+}
+
+.jana-launcher-avatar-wrap.is-secondary {
+  z-index: 1;
+  margin-left: -14px;
+  box-shadow: 0 0 0 2.5px #141418, 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.jana-launcher-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #ffcc00;
+}
+
+.jana-online-ring {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #121216;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+}
+
+.jana-launcher-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.jana-launcher-text strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.jana-launcher-text small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #cfcfd6;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.live-pip {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  display: inline-block;
+}
+
+.jana-launcher-arrow {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffcc00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+}
+
+/* --- Expanded DHL Voice Studio Console --- */
+.jana-studio {
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 40px);
+  background: linear-gradient(180deg, #17171c 0%, #101014 100%);
+  color: #f4f4f6;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 204, 0, 0.28);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  animation: studioIn 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.jana-studio.is-xapp-open {
+  width: min(840px, calc(100vw - 32px));
+}
+
+.jana-studio-split {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex: 1;
+  min-height: 0;
+}
+
+.jana-console-col {
+  width: 380px;
+  max-width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.jana-xapp-pane[hidden] {
+  display: none !important;
+}
+
+.jana-xapp-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #141418;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 899px) {
+  .jana-studio.is-xapp-open {
+    width: calc(100vw - 24px);
+  }
+
+  .jana-xapp-pane {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border-right: 0;
+  }
+}
+
+.jana-studio[hidden] {
+  display: none;
+}
+
+@keyframes studioIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.jana-studio-accent {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #ffcc00 0%, #ffda3b 55%, #d40511 100%);
+}
+
+/* Studio Header */
+.jana-studio-head {
+  padding: 16px 18px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.jana-studio-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jana-head-avatar-wrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #ffcc00 0%, #d40511 100%);
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(255, 204, 0, 0.22);
+}
+
+.jana-head-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.jana-head-online {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #17171c;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+.jana-head-online.is-live {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+}
+
+/* --- Segmented Mode Switcher (Webchat | Sprache) --- */
+.jana-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.jana-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d4d4d8;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.jana-mode-tab span,
+.jana-mode-tab svg {
+  color: inherit;
+}
+
+.jana-mode-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.jana-mode-tab.is-active {
+  background: linear-gradient(135deg, #ffcc00 0%, #ffdd4d 100%);
+  color: #111111 !important;
+  border-color: rgba(255, 204, 0, 0.9);
+  box-shadow: 0 6px 18px rgba(255, 204, 0, 0.25);
+}
+
+.jana-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.jana-panel[hidden] {
+  display: none !important;
+}
+
+/* --- Channel 1: Bespoke DHL Webchat UI --- */
+.jana-chat-scroll {
+  height: 360px;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+  padding: 16px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.jana-chat-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.jana-chat-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+}
+
+.jana-chat-welcome {
+  text-align: center;
+  padding: 14px 14px 16px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 204, 0, 0.12) 0%, rgba(255, 255, 255, 0.03) 70%);
+  border: 1px solid rgba(255, 204, 0, 0.18);
+}
+
+.jana-welcome-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffcc00;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.jana-chat-welcome h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.jana-chat-welcome p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #b4b4be;
+}
+
+.jana-starters {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.jana-starters[hidden] {
+  display: none !important;
+}
+
+.jana-starter-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f4f6;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.jana-starter-btn:hover {
+  border-color: rgba(255, 204, 0, 0.65);
+  background: rgba(255, 204, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Message Rows */
+.jana-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: msgPop 180ms ease-out;
+}
+
+@keyframes msgPop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.jana-msg-row.is-user {
+  justify-content: flex-end;
+}
+
+.jana-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #ffcc00;
+  flex-shrink: 0;
+}
+
+.jana-bubble {
+  max-width: 82%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  word-wrap: break-word;
+}
+
+.jana-msg-row.is-bot .jana-bubble {
+  background: #222229;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom-left-radius: 5px;
+}
+
+.jana-xapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffcc00 0%, #ffdd4d 100%);
+  color: #111111 !important;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(255, 204, 0, 0.25);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.jana-xapp-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(255, 204, 0, 0.4);
+}
+
+.jana-meta-card {
+  max-width: 82%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1e1e25;
+  border: 1px solid rgba(255, 204, 0, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.jana-meta-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.jana-meta-body {
+  padding: 12px 14px 14px;
+}
+
+.jana-meta-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffcc00;
+  margin-bottom: 4px;
+}
+
+.jana-meta-body h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.jana-meta-body p {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #b4b4be;
+}
+
+.jana-msg-row.is-user .jana-bubble {
+  background: linear-gradient(135deg, #e60a17 0%, #c80410 100%);
+  color: #ffffff;
+  border-bottom-right-radius: 5px;
+  box-shadow: 0 6px 16px rgba(212, 5, 17, 0.3);
+}
+
+.jana-msg-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 36px;
+}
+
+.jana-qr-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  background: rgba(255, 204, 0, 0.1);
+  color: #ffcc00;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.jana-qr-btn:hover {
+  background: #ffcc00;
+  color: #111111;
+}
+
+/* Typing Dots */
+.jana-typing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 10px;
+}
+
+.jana-typing[hidden] {
+  display: none !important;
+}
+
+.jana-typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #222229;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.jana-typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffcc00;
+  animation: typingDot 1.1s ease-in-out infinite;
+}
+
+.jana-typing-dots span:nth-child(2) { animation-delay: 0.18s; }
+.jana-typing-dots span:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes typingDot {
+  0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Composer Bar */
+.jana-composer {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.jana-composer-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1a1a20;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.jana-composer-input::placeholder {
+  color: #71717a;
+}
+
+.jana-composer-input:focus {
+  border-color: rgba(255, 204, 0, 0.75);
+  box-shadow: 0 0 0 3px rgba(255, 204, 0, 0.12);
+}
+
+.jana-composer-mic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffcc00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.jana-composer-mic:hover {
+  background: rgba(255, 204, 0, 0.14);
+  border-color: rgba(255, 204, 0, 0.5);
+}
+
+.jana-composer-send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: linear-gradient(135deg, #e60a17 0%, #d40511 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(212, 5, 17, 0.4);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.jana-composer-send:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(212, 5, 17, 0.55);
+}
+
+.orb-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.jana-studio-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jana-studio-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.jana-studio-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 204, 0, 0.14);
+  color: #ffcc00;
+  border: 1px solid rgba(255, 204, 0, 0.28);
+}
+
+.jana-studio-status {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: #a1a1aa;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.status-dot.is-live {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+}
+
+.jana-studio-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jana-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d4d4d8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.jana-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* --- Native Cognigy WebRTC Stage --- */
+.jana-studio-stage {
+  position: relative;
+  min-height: 310px;
+  max-height: 440px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 204, 0, 0.11) 0%, rgba(212, 5, 17, 0.05) 38%, transparent 72%),
+    transparent;
+}
+
+.jana-stage-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: #a1a1aa;
+  font-size: 13px;
+  text-align: center;
+}
+
+.jana-stage-loader[hidden] {
+  display: none !important;
+}
+
+.jana-orb-loader {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jana-orb-loader .orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 204, 0, 0.2);
+  border-top-color: #ffcc00;
+  animation: spinOrb 1s linear infinite;
+}
+
+.jana-orb-loader .orb-core {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff2b37 0%, #d40511 100%);
+  box-shadow: 0 0 24px rgba(212, 5, 17, 0.55);
+}
+
+@keyframes spinOrb {
+  to { transform: rotate(360deg); }
+}
+
+.jana-stage-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 12px;
+}
+
+.jana-stage-fallback p {
+  margin: 0;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+/* ==========================================================================
+   DEEP RESTYLING OF NATIVE COGNIGY WEBRTC WIDGET INSIDE VOICE STUDIO
+   ========================================================================== */
+#janaWebrtcMount > div:not([hidden]) {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+#janaWebrtcMount .webrtc_widget_outer_wrapper {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+#janaWebrtcMount .webrtc_widget_container {
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 0 0 !important;
+  color: #f4f4f6 !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+#janaWebrtcMount .webrtc_widget_content_container {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  text-align: center !important;
+}
+
+#janaWebrtcMount .webrtc_widget_content_stack,
+#janaWebrtcMount .webrtc_widget_content {
+  background: transparent !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 6px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_avatar,
+#janaWebrtcMount .webrtc_widget_avatar_default {
+  width: 92px !important;
+  height: 92px !important;
+  margin: 0 auto 6px !important;
+  border-radius: 50% !important;
+  background: url("./images/jana-avatar.jpg") center / cover no-repeat, #ffcc00 !important;
+  border: 3px solid #ffcc00 !important;
+  box-shadow:
+    0 0 0 10px rgba(255, 204, 0, 0.1),
+    0 14px 34px rgba(0, 0, 0, 0.55) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+#janaWebrtcMount .webrtc_widget_avatar svg,
+#janaWebrtcMount .webrtc_widget_avatar_default svg {
+  display: none !important;
+}
+
+#janaWebrtcMount .jana-webrtc-avatar-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  display: block !important;
+}
+
+#janaWebrtcMount .webrtc_widget_agent_name {
+  display: block !important;
+  width: 100% !important;
+  color: #ffffff !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+}
+
+#janaWebrtcMount .webrtc_widget_tagline,
+#janaWebrtcMount .webrtc_widget_content_label,
+#janaWebrtcMount .webrtc_widget_connecting_text {
+  display: block !important;
+  width: 100% !important;
+  max-width: 280px !important;
+  color: #a1a1aa !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+
+#janaWebrtcMount .webrtc_widget_call_duration {
+  color: #ffcc00 !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  background: rgba(255, 204, 0, 0.1) !important;
+  border: 1px solid rgba(255, 204, 0, 0.25) !important;
+  padding: 4px 14px !important;
+  border-radius: 999px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_call_controls_container,
+#janaWebrtcMount .webrtc_widget_call_actions {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  margin-top: 8px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_call_button,
+#janaWebrtcMount .webrtc_widget_content_call_button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-width: 210px !important;
+  height: 50px !important;
+  background: linear-gradient(135deg, #e60a17 0%, #d40511 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px !important;
+  padding: 0 28px !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  letter-spacing: -0.01em !important;
+  box-shadow: 0 12px 28px rgba(212, 5, 17, 0.45) !important;
+  transition: transform 180ms ease, box-shadow 180ms ease !important;
+  cursor: pointer !important;
+}
+
+#janaWebrtcMount .webrtc_widget_call_button::after {
+  content: "Anruf starten";
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+#janaWebrtcMount .webrtc_widget_call_button:hover,
+#janaWebrtcMount .webrtc_widget_content_call_button:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 16px 36px rgba(212, 5, 17, 0.6) !important;
+}
+
+#janaWebrtcMount .webrtc_widget_mute_button {
+  width: 48px !important;
+  height: 48px !important;
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 50% !important;
+  transition: background-color 160ms ease, transform 160ms ease !important;
+}
+
+#janaWebrtcMount .webrtc_widget_mute_button:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  transform: scale(1.06) !important;
+}
+
+#janaWebrtcMount .webrtc_widget_end_call_button {
+  width: 48px !important;
+  height: 48px !important;
+  background: linear-gradient(135deg, #e60a17 0%, #c80410 100%) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: 0 8px 22px rgba(212, 5, 17, 0.5) !important;
+  transition: transform 160ms ease, box-shadow 160ms ease !important;
+}
+
+#janaWebrtcMount .webrtc_widget_end_call_button:hover {
+  transform: scale(1.06) !important;
+  box-shadow: 0 12px 28px rgba(212, 5, 17, 0.65) !important;
+}
+
+/* Option 2 — Apple Intelligence / ChatGPT Voice "Full-Stage" Layout */
+#janaWebrtcMount .webrtc_widget_outer_wrapper,
+#janaWebrtcMount .webrtc_widget_container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+#janaWebrtcMount .webrtc_widget_content_container {
+  order: 1 !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* During active call: hide redundant duplicate agent title (already in studio header) */
+#janaWebrtcMount .webrtc_widget_content_container_calling .webrtc_widget_agent_name {
+  display: none !important;
+}
+
+#janaWebrtcMount .webrtc_widget_content_container_calling .webrtc_widget_content_stack {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* Full-Stage 60fps Siri Wave Ribbon Container */
+#janaWebrtcMount .webrtc_widget_audio_wave {
+  position: relative !important;
+  width: 100% !important;
+  height: 112px !important;
+  margin: 4px 0 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+/* Keep Cognigy's canvas mounted invisibly so we can read live agent speech */
+#janaWebrtcMount .webrtc_widget_audio_wave canvas:not(.jana-wave-canvas),
+#janaWebrtcMount .webrtc_widget_audio_wave > *:not(.jana-orb-avatar-img):not(.jana-wave-canvas) {
+  position: absolute !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 56px !important;
+  height: 56px !important;
+}
+
+#janaWebrtcMount .jana-wave-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* Voice Reaction Orb + Flowing Wave Ribbon */
+#janaWebrtcMount .jana-orb-avatar-img {
+  width: 82px !important;
+  height: 82px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 3 !important;
+  border: 2.5px solid rgba(255, 204, 0, 0.72) !important;
+  box-shadow:
+    0 0 0 4px rgba(16, 16, 20, 0.9),
+    0 10px 26px rgba(0, 0, 0, 0.55) !important;
+  transform: scale(calc(1 + var(--voice-level, 0) * 0.08)) !important;
+  transition: transform 80ms ease-out, border-color 140ms ease, box-shadow 140ms ease !important;
+}
+
+#janaWebrtcMount .webrtc_widget_audio_wave.is-speaking .jana-orb-avatar-img {
+  border-color: #ffcc00 !important;
+  box-shadow:
+    0 0 0 4px rgba(16, 16, 20, 0.9),
+    0 0 0 calc(7px + var(--voice-level, 0) * 8px) rgba(255, 204, 0, 0.22),
+    0 0 calc(22px + var(--voice-level, 0) * 20px) rgba(212, 5, 17, 0.45),
+    0 10px 26px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Borderless Live Captions (No Box, No Scrollbar, Soft Top Fade Mask) */
+#janaWebrtcMount .webrtc_widget_transcript_wrapper {
+  order: 2 !important;
+  width: 100% !important;
+  max-height: 142px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 18px 8px 6px !important;
+  margin: 0 !important;
+  scroll-behavior: smooth !important;
+  scrollbar-width: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%) !important;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%) !important;
+}
+
+#janaWebrtcMount .webrtc_widget_transcript_wrapper::-webkit-scrollbar {
+  display: none !important;
+}
+
+#janaWebrtcMount .webrtc_widget_transcript_section {
+  width: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_container {
+  gap: 8px !important;
+  align-items: stretch !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_message {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_message_user {
+  align-items: flex-end !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_bubble {
+  background: #222229 !important;
+  color: #f4f4f6 !important;
+  border: 1px solid rgba(255, 204, 0, 0.18) !important;
+  border-radius: 16px !important;
+  border-bottom-left-radius: 5px !important;
+  padding: 8px 13px !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  max-width: 86% !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_bubble_user {
+  background: linear-gradient(135deg, #e60a17 0%, #c80410 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 16px !important;
+  border-bottom-right-radius: 5px !important;
+  box-shadow: 0 6px 16px rgba(212, 5, 17, 0.3) !important;
+}
+
+/* Compact Horizontal Call Control Dock Anchored at Bottom */
+#janaWebrtcMount .webrtc_widget_call_controls_container {
+  order: 90 !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  width: auto !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  margin-top: 4px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_call_duration {
+  margin: 0 !important;
+  padding: 4px 12px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  color: #ffcc00 !important;
+  background: rgba(255, 204, 0, 0.1) !important;
+  border: 1px solid rgba(255, 204, 0, 0.25) !important;
+  border-radius: 999px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_mute_button,
+#janaWebrtcMount .webrtc_widget_end_call_button {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_powered_by {
+  display: none !important;
+}
+
+#janaWebrtcMount .webrtc_widget_transcript_wrapper::-webkit-scrollbar,
+.jana-studio-stage::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_transcript_wrapper::-webkit-scrollbar-track,
+.jana-studio-stage::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+#janaWebrtcMount .webrtc_widget_transcript_wrapper::-webkit-scrollbar-thumb,
+.jana-studio-stage::-webkit-scrollbar-thumb {
+  background: rgba(255, 204, 0, 0.35) !important;
+  border-radius: 999px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_transcript_wrapper::-webkit-scrollbar-button,
+.jana-studio-stage::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_container {
+  overflow: visible !important;
+  max-height: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  gap: 8px !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_bubble {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f4f4f6 !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+
+#janaWebrtcMount .webrtc_transcript_agent_name {
+  color: #ffcc00 !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 3px !important;
+}
+
+#janaWebrtcMount .webrtc_widget_powered_by {
+  margin-top: 8px !important;
+  font-size: 10px !important;
+  color: #71717a !important;
+  opacity: 0.75 !important;
+}
+
+#janaWebrtcMount .webrtc_widget_powered_by a {
+  color: #a1a1aa !important;
+}
+
+/* --- Compact Studio Footer (Quick Test Shipments) --- */
+.jana-studio-foot {
+  padding: 12px 16px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.jana-foot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.jana-foot-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #a1a1aa;
+}
+
+.jana-foot-hint {
+  font-size: 10px;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.jana-foot-hint.is-copied {
+  color: #ffcc00;
+}
+
+.jana-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jana-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e4e4e7;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.jana-chip em {
+  font-style: normal;
+  color: #a1a1aa;
+  font-weight: 500;
+}
+
+.jana-chip:hover {
+  border-color: rgba(255, 204, 0, 0.65);
+  background: rgba(255, 204, 0, 0.1);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chip-dot.is-red { background: #ef4444; }
+.chip-dot.is-green { background: #22c55e; }
+.chip-dot.is-amber { background: #f59e0b; }
+
+/* ==========================================================================
+   RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .price-grid { grid-template-columns: repeat(3, 1fr); }
+  .quick-strip { grid-template-columns: 1fr; margin-top: -28px; }
+  .quick-card-center { transform: none; order: -1; }
+  .quick-card-side { flex-direction: row; padding: 16px; }
+  .promo-split, .calc-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .main-nav { display: none; }
+  .hero-banner { height: 340px; }
+  .hero-content { padding: 0 22px 24px; }
+  .service-grid, .price-grid, .b2b-grid, .dir-grid, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .jana-widget-root { right: 12px; bottom: 12px; }
+  .jana-studio { width: calc(100vw - 24px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jana-launcher-glow, .eq-bars span, .jana-orb-loader .orb-ring { animation: none; }
+  .jana-studio { animation: none; }
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ==========================================================================
+   EMBEDDED XAPP IFRAME MODAL (WEBRTC LIVE FLOW)
+   ========================================================================== */
+.jana-xapp-modal[hidden] {
+  display: none !important;
+}
+
+.jana-xapp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.jana-xapp-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 19, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.jana-xapp-sheet {
+  position: relative;
+  width: min(460px, 100%);
+  height: min(760px, calc(100vh - 40px));
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 204, 0, 0.4);
+}
+
+@media (min-width: 900px) {
+  .jana-xapp-modal {
+    inset: auto 448px 24px auto;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .jana-xapp-backdrop {
+    display: none;
+  }
+
+  .jana-xapp-sheet {
+    pointer-events: auto;
+    width: 440px;
+    height: min(680px, calc(100vh - 48px));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+  }
+}
+
+.jana-xapp-head {
+  background: #ffcc00;
+  color: #1a1a1a;
+  height: 50px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  border-bottom: 2px solid rgba(212, 5, 17, 0.16);
+}
+
+.jana-xapp-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jana-xapp-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d40511;
+  box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.2);
+}
+
+.jana-xapp-head-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.jana-xapp-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jana-xapp-ext,
+.jana-xapp-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(26, 26, 26, 0.15);
+  background: rgba(255, 255, 255, 0.65);
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jana-xapp-ext:hover,
+.jana-xapp-close:hover {
+  background: #ffffff;
+}
+
+.jana-xapp-iframe[hidden],
+.jana-faq-side[hidden] {
+  display: none !important;
+}
+
+.jana-xapp-iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  flex: 1 1 0%;
+  display: block;
+  border: 0;
+  background: #141418;
+}
+
+.jana-md-list {
+  margin: 6px 0 4px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.jana-md-list li {
+  line-height: 1.4;
+}
+
+.jana-md-p {
+  margin: 0 0 6px;
+}
+
+.jana-md-p:last-child {
+  margin-bottom: 0;
+}
+
+.jana-md-heading {
+  margin: 8px 0 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffcc00;
+}
+
+.jana-md-code {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.jana-md-link {
+  color: #ffcc00;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.jana-md-table-wrap {
+  margin: 8px 0;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 204, 0, 0.25);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.jana-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.jana-md-table thead th {
+  background: rgba(255, 204, 0, 0.14);
+  color: #ffcc00;
+  font-weight: 800;
+  padding: 7px 8px;
+  border-bottom: 1px solid rgba(255, 204, 0, 0.25);
+  white-space: nowrap;
+}
+
+.jana-md-table tbody td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #f4f4f6;
+  vertical-align: top;
+}
+
+.jana-md-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.jana-md-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================================================
+   WCAG 2.1 AA BARRIEREFREIHEIT (ACCESSIBILITY) SUITE
+   ========================================================================== */
+.a11y-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 12000;
+  background: #111111;
+  color: #ffcc00;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 2px solid #ffcc00;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 140ms ease;
+}
+
+.a11y-skip-link:focus {
+  top: 14px;
+  outline: 3px solid #d40511;
+  outline-offset: 2px;
+}
+
+.utility-a11y-btn {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.a11y-root {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 9990;
+}
+
+.a11y-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 204, 0, 0.55);
+  background: #15151a;
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+
+.a11y-fab:hover,
+.a11y-fab:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ffcc00;
+  outline: 3px solid #ffcc00;
+  outline-offset: 2px;
+}
+
+.a11y-panel[hidden] {
+  display: none !important;
+}
+
+.a11y-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 74px;
+  width: min(330px, calc(100vw - 32px));
+  background: #16161c;
+  color: #f4f4f6;
+  border: 1.5px solid rgba(255, 204, 0, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  z-index: 9995;
+}
+
+.a11y-panel-head {
+  background: #ffcc00;
+  color: #111111;
+  padding: 12px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.a11y-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: #111111;
+  color: #ffcc00;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-bottom: 3px;
+}
+
+.a11y-panel-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.a11y-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+  color: #111111;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-panel-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 9px 12px;
+}
+
+.a11y-label {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.a11y-font-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a11y-chip-btn {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  background: rgba(255, 204, 0, 0.14);
+  color: #ffcc00;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.a11y-font-val {
+  font-size: 12px;
+  font-weight: 800;
+  min-width: 38px;
+  text-align: center;
+}
+
+.a11y-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #f4f4f6;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.a11y-toggle strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.a11y-toggle small {
+  display: block;
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 1px;
+}
+
+.a11y-switch {
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color 150ms ease;
+}
+
+.a11y-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 150ms ease;
+}
+
+.a11y-toggle[aria-pressed="true"] {
+  border-color: #ffcc00;
+  background: rgba(255, 204, 0, 0.12);
+}
+
+.a11y-toggle[aria-pressed="true"] .a11y-switch {
+  background: #ffcc00;
+}
+
+.a11y-toggle[aria-pressed="true"] .a11y-switch::after {
+  transform: translateX(16px);
+  background: #111111;
+}
+
+.a11y-reset-btn {
+  margin-top: 4px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  color: #d4d4d8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-reset-btn:hover {
+  border-color: #d40511;
+  color: #ffffff;
+}
+
+/* Active Accessibility Modes */
+html.a11y-font-lg { font-size: 115%; }
+html.a11y-font-xl { font-size: 130%; }
+
+html.a11y-readable body,
+html.a11y-readable p,
+html.a11y-readable li,
+html.a11y-readable .jana-bubble {
+  line-height: 1.75 !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.12em !important;
+}
+
+html.a11y-focus a,
+html.a11y-focus button {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html.a11y-focus *:focus-visible {
+  outline: 3px solid #ffcc00 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 5px #111111 !important;
+}
+
+html.a11y-motion *,
+html.a11y-motion *::before,
+html.a11y-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-contrast body,
+html.a11y-contrast .section-block,
+html.a11y-contrast .section-alt,
+html.a11y-contrast .dhl-footer {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-contrast .service-card,
+html.a11y-contrast .price-card,
+html.a11y-contrast .calc-card,
+html.a11y-contrast .b2b-card,
+html.a11y-contrast .quick-card,
+html.a11y-contrast .jana-studio {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffcc00 !important;
+}
+
+html.a11y-contrast p,
+html.a11y-contrast h1,
+html.a11y-contrast h2,
+html.a11y-contrast h3,
+html.a11y-contrast h4,
+html.a11y-contrast label,
+html.a11y-contrast .price-dims,
+html.a11y-contrast .calc-meta {
+  color: #ffffff !important;
+}
+
+html.a11y-contrast a,
+html.a11y-contrast .text-cta,
+html.a11y-contrast .dir-btn {
+  color: #ffcc00 !important;
+}
+
+@media (max-width: 768px) {
+  .a11y-root {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .a11y-fab {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .a11y-fab span { display: none; }
+  .a11y-panel {
+    left: 12px;
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    width: auto;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   MOBILE-FIRST POLISH (PHONES & SMALL TABLETS)
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+
+.jana-bubble {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.jana-md-table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .dhl-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .utility-bar {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .main-nav-row {
+    height: 54px;
+    gap: 8px;
+  }
+
+  .dhl-logo svg {
+    width: 112px;
+    height: auto;
+  }
+
+  .hero-banner {
+    height: 290px;
+    border-radius: 16px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+  }
+
+  .section-h1,
+  .section-h2 {
+    font-size: 22px;
+  }
+
+  .sample-pills {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tracking-result {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .promo-cta-row,
+  .calc-actions {
+    flex-wrap: wrap;
+  }
+
+  .promo-cta-row > *,
+  .calc-actions > * {
+    flex: 1 1 140px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Bottom-right Marie & Jana Launcher — zero overlap with bottom-left WCAG button */
+  .jana-widget-root {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .jana-launcher {
+    padding: 7px 12px 7px 8px;
+    gap: 8px;
+    max-width: calc(100vw - 78px);
+  }
+
+  .jana-launcher-avatar-wrap {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jana-launcher-avatar-wrap.is-secondary {
+    margin-left: -12px;
+  }
+
+  .jana-launcher-text strong {
+    font-size: 13.5px;
+  }
+
+  .jana-launcher-text small {
+    font-size: 10.5px;
+  }
+
+  /* Full-width responsive Studio Drawer using dynamic viewport height (100dvh) */
+  .jana-studio {
+    width: calc(100vw - 24px);
+    height: min(640px, calc(100dvh - 24px - env(safe-area-inset-bottom)));
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom));
+    border-radius: 20px;
+  }
+
+  .jana-console-col {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .jana-panel {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .jana-chat-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus */
+  .jana-composer-input,
+  .tracking-input,
+  .field-group select {
+    font-size: 16px;
+  }
+
+  .jana-composer {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 420px) {
+  .jana-launcher-arrow {
+    display: none;
+  }
+
+  .jana-studio-head {
+    padding: 12px 14px;
+  }
+
+  .jana-mode-bar {
+    margin: 8px 12px 0;
+  }
+}
+
+.jana-faq-side {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #141418;
+  color: #f5f5f7;
+}
+
+.jana-faq-side-img {
+  width: 100%;
+  max-height: 280px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  object-fit: contain;
+  background: #0c0c10;
+  flex-shrink: 0;
+}
+
+.jana-faq-side h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.jana-faq-side p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d4d4d8;
+}
