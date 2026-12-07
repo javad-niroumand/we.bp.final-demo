@@ -264,7 +264,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!url || !xappModal || !xappIframe) return;
     if (faqSideContentEl) faqSideContentEl.hidden = true;
     xappIframe.hidden = false;
-    xappIframe.src = url;
+    if (xappIframe.getAttribute("src") !== url) {
+      xappIframe.src = url;
+    }
     if (xappExternalLink) xappExternalLink.href = url;
     if (xappTitleEl) xappTitleEl.textContent = title || "DHL Live-Sendungsverfolgung";
     xappModal.hidden = false;
@@ -980,14 +982,25 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
               const rawBody = (ev && ev.info && ev.info.body) || (ev && ev.body) || "";
               const parsed = typeof rawBody === "string" ? JSON.parse(rawBody) : rawBody;
-              const payload = (parsed && parsed.data) || parsed;
+              const payload = (parsed && (parsed.data || parsed.metadata)) || parsed;
               if (payload && payload.url && (payload.action === "Live flow" || payload.action === "claim")) {
                 const title = payload.action === "claim"
                   ? "DHL Schadensmeldung & Foto-Upload"
                   : "DHL Live-Sendungsverfolgung";
                 openLiveFlowModal(payload.url, title);
-              } else if (payload && (payload.action === "faq_info" || payload.dhlMetadata)) {
-                openFaqSidePanel(payload.dhlMetadata || payload);
+              } else if (payload && payload.dhlMetadata) {
+                const meta = payload.dhlMetadata;
+                const isFaq = meta.action === "faq_info" || (!/apps[-.]|xapp/i.test(meta.url || "") && (meta.imageUrl || meta.image));
+                if (isFaq) {
+                  openFaqSidePanel(meta);
+                } else if (meta.url) {
+                  const title = meta.action === "claim" || /schaden/i.test(meta.title || "")
+                    ? "DHL Schadensmeldung & Foto-Upload"
+                    : (meta.title || "DHL Live-Sendungsverfolgung");
+                  openLiveFlowModal(meta.url, title);
+                }
+              } else if (payload && payload.action === "faq_info") {
+                openFaqSidePanel(payload);
               }
             } catch {
               // Ignore non-JSON SIP INFO frames
