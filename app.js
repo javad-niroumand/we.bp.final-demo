@@ -980,27 +980,50 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!session || typeof session.on !== "function") return;
           session.on("newInfo", (ev) => {
             try {
-              const rawBody = (ev && ev.info && ev.info.body) || (ev && ev.body) || "";
+              const info = (ev && ev.info) || ev;
+              let rawBody =
+                info && info.body !== undefined
+                  ? info.body
+                  : info && info.request && info.request.body !== undefined
+                  ? info.request.body
+                  : ev && ev.body !== undefined
+                  ? ev.body
+                  : "";
+              if (!rawBody) return;
               const parsed = typeof rawBody === "string" ? JSON.parse(rawBody) : rawBody;
-              const payload = (parsed && (parsed.data || parsed.metadata)) || parsed;
-              if (payload && payload.url && (payload.action === "Live flow" || payload.action === "claim")) {
-                const title = payload.action === "claim"
-                  ? "DHL Schadensmeldung & Foto-Upload"
-                  : "DHL Live-Sendungsverfolgung";
-                openLiveFlowModal(payload.url, title);
-              } else if (payload && payload.dhlMetadata) {
-                const meta = payload.dhlMetadata;
-                const isFaq = meta.action === "faq_info" || (!/apps[-.]|xapp/i.test(meta.url || "") && (meta.imageUrl || meta.image));
-                if (isFaq) {
-                  openFaqSidePanel(meta);
-                } else if (meta.url) {
-                  const title = meta.action === "claim" || /schaden/i.test(meta.title || "")
+              const candidates = [
+                parsed,
+                parsed && parsed.data,
+                parsed && parsed.data && parsed.data.data,
+                parsed && parsed.metadata,
+                parsed && parsed.payload,
+              ].filter((c) => c && typeof c === "object");
+
+              for (const payload of candidates) {
+                if (payload.url && (payload.action === "Live flow" || payload.action === "claim")) {
+                  const title = payload.action === "claim"
                     ? "DHL Schadensmeldung & Foto-Upload"
-                    : (meta.title || "DHL Live-Sendungsverfolgung");
-                  openLiveFlowModal(meta.url, title);
+                    : "DHL Live-Sendungsverfolgung";
+                  openLiveFlowModal(payload.url, title);
+                  return;
                 }
-              } else if (payload && payload.action === "faq_info") {
-                openFaqSidePanel(payload);
+                if (payload.dhlMetadata) {
+                  const meta = payload.dhlMetadata;
+                  const isFaq = meta.action === "faq_info" || (!/apps[-.]|xapp/i.test(meta.url || "") && (meta.imageUrl || meta.image));
+                  if (isFaq) {
+                    openFaqSidePanel(meta);
+                  } else if (meta.url) {
+                    const title = meta.action === "claim" || /schaden/i.test(meta.title || "")
+                      ? "DHL Schadensmeldung & Foto-Upload"
+                      : (meta.title || "DHL Live-Sendungsverfolgung");
+                    openLiveFlowModal(meta.url, title);
+                  }
+                  return;
+                }
+                if (payload.action === "faq_info") {
+                  openFaqSidePanel(payload);
+                  return;
+                }
               }
             } catch {
               // Ignore non-JSON SIP INFO frames
